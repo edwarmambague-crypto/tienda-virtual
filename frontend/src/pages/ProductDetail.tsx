@@ -45,7 +45,7 @@ function ProductDetailContent({ id }: { id: number }) {
 
   if (!product) {
     return (
-      <div className="state-box">
+      <div className="state-box"> 
         <p>El producto no existe.</p>
         <Link to="/" className="btn">Volver al catálogo</Link>
       </div>
