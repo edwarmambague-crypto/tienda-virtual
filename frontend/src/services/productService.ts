@@ -24,7 +24,7 @@ interface ApiProduct extends Omit<Product, 'imageUrl'> {
 
 const toProduct = (p: ApiProduct): Product => ({
   ...p,
-  imageUrl: p.imageUrl ?? `https://picsum.photos/seed/producto-${p.id}/400/300`,
+  imageUrl: p.imageUrl ?? '/images/placeholder.svg',
 });
 
 export async function getProducts(filters: ProductFilters = {}): Promise<Product[]> {

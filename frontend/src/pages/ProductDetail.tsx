@@ -9,6 +9,7 @@ import Spinner from '../components/Spinner';
 import StockBadge from '../components/StockBadge';
 import QuantitySelector from '../components/QuantitySelector';
 import './ProductDetail.css';
+import ProductImage from '../components/ProductImage';
 
 // El "key" reinicia todo el estado al cambiar de producto
 export default function ProductDetail() {
@@ -68,7 +69,7 @@ function ProductDetailContent({ id }: { id: number }) {
     <div>
       <Link to="/" className="back-link">← Volver al catálogo</Link>
       <div className="card product-detail">
-        <img src={product.imageUrl} alt={product.name} />
+        <ProductImage src={product.imageUrl} alt={product.name} />
         <div className="product-detail-info">
           <span className="product-detail-category">{categoryName}</span>
           <h1>{product.name}</h1>

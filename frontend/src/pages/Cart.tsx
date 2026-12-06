@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext';
 import { formatCurrency } from '../utils/format';
 import QuantitySelector from '../components/QuantitySelector';
 import './Cart.css';
+import ProductImage from '../components/ProductImage';
 
 export default function Cart() {
   const { items, totalPrice, updateQuantity, removeItem, clearCart } = useCart();
@@ -25,7 +26,7 @@ export default function Cart() {
         <section className="cart-list">
           {items.map(({ product, quantity }) => (
             <article key={product.id} className="card cart-item">
-              <img src={product.imageUrl} alt={product.name} />
+              <ProductImage src={product.imageUrl} alt={product.name} />
               <div className="cart-item-info">
                 <Link to={`/producto/${product.id}`}><h3>{product.name}</h3></Link>
                 <p>{formatCurrency(product.price)} c/u</p>

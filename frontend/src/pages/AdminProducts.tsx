@@ -8,6 +8,7 @@ import { formatCurrency } from '../utils/format';
 import { errorText } from '../utils/errors';
 import Spinner from '../components/Spinner';
 import './AdminCrud.css';
+import ProductImage from '../components/ProductImage';
 
 interface FormValues {
   name: string;
@@ -273,7 +274,7 @@ export default function AdminProducts() {
             <tbody>
               {products.map((p) => (
                 <tr key={p.id}>
-                  <td><img className="admin-thumb" src={p.imageUrl} alt={p.name} /></td>
+                  <ProductImage className="admin-thumb" src={p.imageUrl} alt={p.name} />
                   <td>{p.name}</td>
                   <td>{categoryName(p.categoryId)}</td>
                   <td>{formatCurrency(p.price)}</td>

@@ -13,18 +13,18 @@ INSERT INTO categories (id, name) VALUES
   (4, 'Deportes');
 
 INSERT INTO products (id, name, description, price, stock, image_url, category_id) VALUES
-  (1,  'Auriculares Bluetooth Pro', 'Cancelación de ruido y 30 horas de batería.', 189900, 15, 'https://picsum.photos/seed/auriculares/400/300', 1),
-  (2,  'Teclado mecánico',          'Switches rojos, retroiluminado RGB.',          249900,  8, 'https://picsum.photos/seed/teclado/400/300',     1),
-  (3,  'Mouse inalámbrico',         'Ergonómico, sensor de 1600 DPI.',               79900, 25, 'https://picsum.photos/seed/mouse/400/300',       1),
-  (4,  'Cargador USB-C 65W',        'Carga rápida para portátil y celular.',         59900,  0, 'https://picsum.photos/seed/cargador/400/300',    1),
-  (5,  'Camiseta de algodón',       'Corte clásico, 100% algodón.',                  39900, 40, 'https://picsum.photos/seed/camiseta/400/300',    2),
-  (6,  'Chaqueta impermeable',      'Ligera, con capucha y bolsillos térmicos.',    219900,  6, 'https://picsum.photos/seed/chaqueta/400/300',    2),
-  (7,  'Jeans clásicos',            'Denim resistente, corte recto.',               129900, 18, 'https://picsum.photos/seed/jeans/400/300',       2),
-  (8,  'Lámpara de escritorio LED', 'Tres niveles de brillo y puerto USB.',          89900, 12, 'https://picsum.photos/seed/lampara/400/300',     3),
-  (9,  'Set de ollas 3 piezas',     'Acero inoxidable con tapa de vidrio.',         159900,  5, 'https://picsum.photos/seed/ollas/400/300',       3),
-  (10, 'Cojín decorativo',          'Funda removible y lavable.',                    29900, 22, 'https://picsum.photos/seed/cojin/400/300',       3),
-  (11, 'Termo de acero 750 ml',     'Mantiene el frío 24 horas.',                    49900,  3, 'https://picsum.photos/seed/termo/400/300',       4),
-  (12, 'Balón de fútbol',           'Tamaño 5, costura reforzada.',                  79900, 14, 'https://picsum.photos/seed/balon/400/300',       4);
+  (1,  'Auriculares Bluetooth Pro', 'Cancelación de ruido y 30 horas de batería.', 189900, 15, '/images/products/auriculares.jpg', 1),
+  (2,  'Teclado mecánico',          'Switches rojos, retroiluminado RGB.',          249900,  8, '/images/products/teclado.jpg',     1),
+  (3,  'Mouse inalámbrico',         'Ergonómico, sensor de 1600 DPI.',               79900, 25, '/images/products/mouse.jpg',       1),
+  (4,  'Cargador USB-C 65W',        'Carga rápida para portátil y celular.',         59900,  0, '/images/products/cargador.jpg',    1),
+  (5,  'Camiseta de algodón',       'Corte clásico, 100% algodón.',                  39900, 40, '/images/products/camiseta.jpg',    2),
+  (6,  'Chaqueta impermeable',      'Ligera, con capucha y bolsillos térmicos.',    219900,  6, '/images/products/chaqueta.jpg',    2),
+  (7,  'Jeans clásicos',            'Denim resistente, corte recto.',               129900, 18, '/images/products/jeans.jpg',       2),
+  (8,  'Lámpara de escritorio LED', 'Tres niveles de brillo y puerto USB.',          89900, 12, '/images/products/lampara.jpg',     3),
+  (9,  'Set de ollas 3 piezas',     'Acero inoxidable con tapa de vidrio.',         159900,  5, '/images/products/ollas.jpg',       3),
+  (10, 'Cojín decorativo',          'Funda removible y lavable.',                    29900, 22, '/images/products/cojin.jpg',       3),
+  (11, 'Termo de acero 750 ml',     'Mantiene el frío 24 horas.',                    49900,  3, '/images/products/termo.jpg',       4),
+  (12, 'Balón de fútbol',           'Tamaño 5, costura reforzada.',                  79900, 14, '/images/products/balon.jpg',       4);
 
 INSERT INTO orders (id, user_id, status, shipping_name, shipping_address, shipping_city, shipping_phone, total, created_at) VALUES
   (1, 2, 'entregado', 'Laura Gómez', 'Calle 5 # 10-20',  'Popayán', '3001234567', 349700, '2026-11-02 10:30:00-05'),
