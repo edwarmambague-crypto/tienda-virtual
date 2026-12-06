@@ -1,6 +1,7 @@
 import {
   Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Query,
 } from '@nestjs/common';
+import { Auth } from '../auth/auth.decorator';
 import { CreateProductDto } from './dto/create-product.dto';
 import { FindProductsQueryDto } from './dto/find-products-query.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
@@ -21,16 +22,19 @@ export class ProductsController {
   }
 
   @Post()
+  @Auth('admin')
   create(@Body() dto: CreateProductDto) {
     return this.service.create(dto);
   }
 
   @Patch(':id')
+  @Auth('admin')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateProductDto) {
     return this.service.update(id, dto);
   }
 
   @Delete(':id')
+  @Auth('admin')
   @HttpCode(204)
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.service.remove(id);
