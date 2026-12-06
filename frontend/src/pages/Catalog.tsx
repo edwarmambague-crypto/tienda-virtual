@@ -4,6 +4,8 @@ import type { Product, Category } from '../types';
 import ProductCard from '../components/ProductCard';
 import ProductFilters, { type FilterValues } from '../components/ProductFilters';
 import Spinner from '../components/Spinner';
+import { useDebounce } from '../hooks/useDebounce';
+import { errorText } from '../utils/errors';
 import './Catalog.css';
 
 const emptyFilters: FilterValues = {
@@ -13,6 +15,10 @@ const emptyFilters: FilterValues = {
   maxPrice: '',
 };
 
+// El servidor exige enteros >= 0: se normaliza lo que escriba el usuario
+const toPrice = (value: string) =>
+  value === '' ? undefined : Math.max(0, Math.round(Number(value)));
+
 export default function Catalog() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -20,33 +26,39 @@ export default function Catalog() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Cambia los filtros y activa el estado de carga desde el evento (no desde el efecto)
+  // La API se consulta cuando el usuario deja de escribir, no en cada tecla
+  const debouncedFilters = useDebounce(filters, 400);
+
+  // Cambia los filtros y activa la carga desde el evento (no desde el efecto)
   const updateFilters = (next: FilterValues) => {
     setLoading(true);
     setError(null);
     setFilters(next);
   };
 
+  // Un objeto nuevo en cada limpieza, para que React siempre detecte el cambio
+  const clearFilters = () => updateFilters({ ...emptyFilters });
+
   // Categorías: se cargan una sola vez
   useEffect(() => {
     getCategories().then(setCategories).catch(() => setCategories([]));
   }, []);
 
-  // Productos: se recargan cada vez que cambian los filtros
+  // Productos: se recargan cuando los filtros (ya estabilizados) cambian
   useEffect(() => {
     let cancelled = false;
 
     getProducts({
-      search: filters.search.trim() || undefined,
-      categoryId: filters.categoryId ? Number(filters.categoryId) : undefined,
-      minPrice: filters.minPrice !== '' ? Number(filters.minPrice) : undefined,
-      maxPrice: filters.maxPrice !== '' ? Number(filters.maxPrice) : undefined,
+      search: debouncedFilters.search.trim() || undefined,
+      categoryId: debouncedFilters.categoryId ? Number(debouncedFilters.categoryId) : undefined,
+      minPrice: toPrice(debouncedFilters.minPrice),
+      maxPrice: toPrice(debouncedFilters.maxPrice),
     })
       .then((data) => {
         if (!cancelled) setProducts(data);
       })
-      .catch(() => {
-        if (!cancelled) setError('No se pudieron cargar los productos. Intenta de nuevo.');
+      .catch((err) => {
+        if (!cancelled) setError(errorText(err, 'No se pudieron cargar los productos.'));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -56,7 +68,7 @@ export default function Catalog() {
     return () => {
       cancelled = true;
     };
-  }, [filters]);
+  }, [debouncedFilters]);
 
   return (
     <div>
@@ -65,7 +77,7 @@ export default function Catalog() {
         values={filters}
         categories={categories}
         onChange={updateFilters}
-        onClear={() => updateFilters(emptyFilters)}
+        onClear={clearFilters}
       />
 
       {loading && <Spinner text="Cargando productos..." />}
@@ -75,7 +87,7 @@ export default function Catalog() {
       {!loading && !error && products.length === 0 && (
         <div className="state-box">
           <p>No encontramos productos con esos filtros.</p>
-          <button className="btn btn-outline" onClick={() => updateFilters(emptyFilters)}>
+          <button className="btn btn-outline" onClick={clearFilters}>
             Limpiar filtros
           </button>
         </div>

@@ -16,7 +16,13 @@ export default function Navbar() {
           <NavLink to="/carrito">Carrito{totalItems > 0 && ` (${totalItems})`}</NavLink>
 
           {user && !isAdmin && <NavLink to="/mis-pedidos">Mis pedidos</NavLink>}
-          {isAdmin && <NavLink to="/admin/pedidos">Pedidos (admin)</NavLink>}
+          {isAdmin && (
+            <>
+              <NavLink to="/admin/pedidos">Pedidos (admin)</NavLink>
+              <NavLink to="/admin/productos">Productos (admin)</NavLink>
+              <NavLink to="/admin/categorias">Categorías (admin)</NavLink>
+            </>
+          )}
 
           {user ? (
             <>

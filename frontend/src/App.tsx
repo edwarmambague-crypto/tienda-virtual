@@ -10,6 +10,8 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import MyOrders from './pages/MyOrders';
 import AdminOrders from './pages/AdminOrders';
+import AdminProducts from './pages/AdminProducts';
+import AdminCategories from './pages/AdminCategories';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -34,6 +36,8 @@ export default function App() {
               {/* Solo administrador */}
               <Route element={<ProtectedRoute role="admin" />}>
                 <Route path="/admin/pedidos" element={<AdminOrders />} />
+                <Route path="/admin/productos" element={<AdminProducts />} />
+                <Route path="/admin/categorias" element={<AdminCategories />} />
               </Route>
 
               <Route path="*" element={<NotFound />} />

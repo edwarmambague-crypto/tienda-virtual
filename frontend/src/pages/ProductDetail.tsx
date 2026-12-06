@@ -4,6 +4,7 @@ import { getProductById, getCategories } from '../services/productService';
 import type { Product } from '../types';
 import { useCart } from '../context/CartContext';
 import { formatCurrency } from '../utils/format';
+import { errorText } from '../utils/errors';
 import Spinner from '../components/Spinner';
 import StockBadge from '../components/StockBadge';
 import QuantitySelector from '../components/QuantitySelector';
@@ -20,6 +21,7 @@ function ProductDetailContent({ id }: { id: number }) {
   const [product, setProduct] = useState<Product | null>(null);
   const [categoryName, setCategoryName] = useState('');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -32,6 +34,9 @@ function ProductDetailContent({ id }: { id: number }) {
         setProduct(p ?? null);
         setCategoryName(cats.find((c) => c.id === p?.categoryId)?.name ?? '');
       })
+      .catch((err) => {
+        if (!cancelled) setError(errorText(err, 'No se pudo cargar el producto.'));
+      })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
@@ -43,9 +48,11 @@ function ProductDetailContent({ id }: { id: number }) {
 
   if (loading) return <Spinner text="Cargando producto..." />;
 
+  if (error) return <div className="state-box error">{error}</div>;
+
   if (!product) {
     return (
-      <div className="state-box"> 
+      <div className="state-box">
         <p>El producto no existe.</p>
         <Link to="/" className="btn">Volver al catálogo</Link>
       </div>

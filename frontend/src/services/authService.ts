@@ -1,19 +1,11 @@
-import { users } from '../data/users';
 import type { User } from '../types';
-import { delay } from './delay';
+import { api } from './api';
 
-// Solo para la simulación. En la Entrega 2 esto lo valida el servidor.
-const demoPasswords: Record<string, string> = {
-  'admin@tienda.com': 'admin123',
-  'laura@correo.com': 'cliente123',
-  'carlos@correo.com': 'cliente123',
-};
+export interface LoginResponse {
+  token: string;
+  user: User;
+}
 
-export async function login(email: string, password: string): Promise<User> {
-  await delay(500);
-  const user = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-  if (!user || demoPasswords[user.email] !== password) {
-    throw new Error('Correo o contraseña incorrectos.');
-  }
-  return user;
+export function login(email: string, password: string): Promise<LoginResponse> {
+  return api<LoginResponse>('/auth/login', { method: 'POST', body: { email, password } });
 }

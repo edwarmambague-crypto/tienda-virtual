@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { User } from '../types';
 import * as authService from '../services/authService';
+import { AUTH_EXPIRED_EVENT, clearToken, getToken, setToken } from '../services/api';
 
 interface AuthContextValue {
   user: User | null;
@@ -14,6 +15,7 @@ const STORAGE_KEY = 'tienda-user';
 
 function loadUser(): User | null {
   try {
+    if (!getToken()) return null; // sin token no hay sesión válida
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? (JSON.parse(raw) as User) : null;
   } catch {
@@ -29,17 +31,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     else localStorage.removeItem(STORAGE_KEY);
   }, [user]);
 
+  // Si el servidor responde 401 (token vencido), se cierra la sesión
+  useEffect(() => {
+    const onExpired = () => setUser(null);
+    window.addEventListener(AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
+  }, []);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
       isAdmin: user?.role === 'admin',
       login: async (email, password) => {
-        const loggedUser = await authService.login(email, password);
+        const { user: loggedUser, token } = await authService.login(email, password);
+        setToken(token);
         setUser(loggedUser);
       },
-      logout: () => setUser(null),
+      logout: () => {
+        clearToken();
+        setUser(null);
+      },
     }),
-    [user]
+    [user],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

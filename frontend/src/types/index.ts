@@ -35,6 +35,7 @@ export interface OrderItem {
 export interface Order {
   id: number;
   userId: number;
+  customerName?: string | null;
   createdAt: string;
   status: OrderStatus;
   shippingName: string;
@@ -58,6 +59,5 @@ export interface ShippingData {
 }
 
 export interface CreateOrderInput extends ShippingData {
-  userId: number;
   items: { productId: number; quantity: number }[]; // sin precios: solo ids y cantidades
 }

@@ -57,7 +57,6 @@ export default function Checkout() {
     setSubmitting(true);
     try {
       const order = await createOrder({
-        userId: user!.id,
         ...values,
         items: items.map((i) => ({ productId: i.product.id, quantity: i.quantity })),
       });

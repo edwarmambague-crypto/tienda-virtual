@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAllOrders, updateOrderStatus, getAllowedTransitions } from '../services/orderService';
 import type { Order, OrderStatus } from '../types';
-import { users } from '../data/users';
 import { formatCurrency, formatDate } from '../utils/format';
 import StatusBadge from '../components/StatusBadge';
 import Spinner from '../components/Spinner';
@@ -47,9 +46,6 @@ export default function AdminOrders() {
       setBusyId(null);
     }
   };
-
-  const customerName = (userId: number) =>
-    users.find((u) => u.id === userId)?.name ?? `Usuario ${userId}`;
 
   if (loading) return <Spinner text="Cargando pedidos..." />;
   if (error) return <div className="state-box error">{error}</div>;
@@ -97,7 +93,7 @@ export default function AdminOrders() {
                   <>
                     <tr key={o.id}>
                       <td>{o.id}</td>
-                      <td>{customerName(o.userId)}</td>
+                      {o.customerName ?? `Usuario ${o.userId}`}
                       <td>{formatDate(o.createdAt)}</td>
                       <td>{formatCurrency(o.total)}</td>
                       <td><StatusBadge status={o.status} /></td>

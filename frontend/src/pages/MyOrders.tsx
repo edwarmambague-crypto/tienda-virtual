@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { getOrdersByUser } from '../services/orderService';
+import { getMyOrders } from '../services/orderService';
 import type { Order } from '../types';
 import OrderCard from '../components/OrderCard';
 import Spinner from '../components/Spinner';
@@ -15,7 +15,7 @@ export default function MyOrders() {
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
-    getOrdersByUser(user.id)
+    getMyOrders()
       .then((data) => {
         if (!cancelled) setOrders(data);
       })
